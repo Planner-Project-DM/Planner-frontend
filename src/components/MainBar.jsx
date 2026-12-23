@@ -10,7 +10,7 @@ import Notes from '../components/Notes.jsx';
 
 export default function MainBar({activeMark, tripItems, loading, setSelectedTripItem, selectedTripItem,
                                     activeTrip, setItemPrice, removeItemFromTrip, setSnackbar, setMemberBalance,downloadFundsReport, schedules, addSchedule, editSchedule,
-                                    deleteSchedule, isDark, refreshActiveTrip}) {
+                                    deleteSchedule, isDark, refreshActiveTrip, finishTrip}) {
     if (activeMark === "map") {
         return (
             <Map tripItems={tripItems} loading={loading} setSelectedTripItem={setSelectedTripItem} selectedTripItem={selectedTripItem}/>
@@ -37,7 +37,7 @@ export default function MainBar({activeMark, tripItems, loading, setSelectedTrip
         )
     }else if (activeMark === "summary") {
         return (
-            <Summary/>
+            <Summary activeTrip={activeTrip} schedules={schedules} setSnackbar={setSnackbar} finishTrip={finishTrip}/>
         )
     }
 

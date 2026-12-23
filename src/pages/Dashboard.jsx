@@ -67,6 +67,8 @@ export default function Dashboard({darkMode, isDark}) {
     const [userSettings, setUserSettings] = useState(null);
     const [settingsLoading, setSettingsLoading] = useState(true);
     const [userInfo, setUserInfo] = useState(null);
+    // Summary state;s
+    const finishTrip = () => updateTripInformation({status: "COMPLETED"});
     useEffect(() => {
         const token = localStorage.getItem('userToken') || sessionStorage.getItem('userToken');
 
@@ -814,7 +816,7 @@ export default function Dashboard({darkMode, isDark}) {
                              setMemberBalance={setMemberBalance}
                              downloadFundsReport={downloadFundsReport} schedules={schedules}
                              addSchedule={addSchedule} editSchedule={editSchedule} deleteSchedule={deleteSchedule}
-                             isDark={isDark} refreshActiveTrip={refreshActiveTrip}/>
+                             isDark={isDark} refreshActiveTrip={refreshActiveTrip} finishTrip={finishTrip}/>
                 </div>
 
                 {myTrips && (
